@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The paper numbers singular values from one. Lean starts at zero and takes exactly the size of the matrix, including any zero singular values.",
+      "clause": "schatten-gauge",
+      "conclusion": "The finite sum gives the unnormalized Schatten norm on the real matrix space of dimension equal to the square of the size.",
+      "definitions": "The matrix represents a map between real Euclidean spaces. The gauge sums the powers of its singular values and raises the sum to the reciprocal exponent.",
+      "dependencies": "Mathlib supplies the Euclidean matrix representation and the singular value sequence for its linear map.",
+      "hypotheses": "Each norm parameter is a finite exponent strictly greater than one, so these gauges are norms.",
+      "nonvacuity": "Every positive size has a matrix with a single unit entry and hence a unit Schatten norm.",
+      "quantifiers": "At each size and allowed exponent the gauge takes every real square matrix of that size and uses all its singular values.",
+      "scope_and_credit": "This is the real matrix Schatten norm defined in Sections One point One and Two point Four of the 2021 preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For index one the zero map is the sole allowed approximant. The definition includes the index equal to the full matrix space dimension.",
+      "clause": "approximation-number",
+      "conclusion": "The infimum of the worst case errors gives the approximation number of the identity embedding.",
+      "definitions": "Rank is the real dimension of the image and the error is the target norm of the matrix minus its image under the approximant.",
+      "dependencies": "The definition uses real linear maps, dimension of the range, the closed source unit ball and the target Schatten norm.",
+      "hypotheses": "The rank is strictly below the positive natural index. Every linear map between the two finite dimensional normed spaces is bounded.",
+      "nonvacuity": "The zero map and zero matrix witness the two nonempty domains. Finite dimensional norm bounds give finite operator errors, and all errors are nonnegative.",
+      "quantifiers": "The supremum ranges over the whole source unit ball for each approximant. The infimum ranges over all rank admissible real linear maps.",
+      "scope_and_credit": "Section One point One defines approximation numbers through errors of maps with low rank. The same section defines Gelfand and Kolmogorov numbers separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal exponents are included. Theorem B separately removes the logarithm at either outer endpoint of the crossing range, one or infinity.",
+      "clause": "uniform-constants",
+      "conclusion": "For each allowed exponent pair and the chosen cutoff a single positive constant works for all admissible sizes and indices.",
+      "definitions": "The cutoff lies strictly between zero and one. The comparison constant expresses the dependence on the two exponents in the upper comparison notation.",
+      "dependencies": "The small index estimate from Theorem B controls newly included small indices when replacing the cutoff. Monotonicity controls newly included larger indices at the greatest old admissible integer.",
+      "hypotheses": "The source exponent is strictly greater than one and no greater than the target exponent. The real types implement finiteness.",
+      "nonvacuity": "At size and index one the approximation number and scale both equal one, forcing the comparison constant to be at least one.",
+      "quantifiers": "One cutoff is chosen before the exponents. The positive upper comparison constant is chosen after the exponents and before the size and index.",
+      "scope_and_credit": "Section One point Two fixes the universal cutoff from the Hinrichs, Prochno, and Vybíral lemma. Conjecture One point Two fixes the exponent domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The real right cutoff is strictly below dimension plus one since the cutoff and power are positive. The integer index is therefore at most the dimension.",
+      "clause": "index-interval",
+      "conclusion": "The two weak inequalities preserve both endpoints. The explicit dimension bound records the finite index range implied by the paper.",
+      "definitions": "The dimension is the square of the matrix size. The cutoff comparisons use the real cast of the natural index.",
+      "dependencies": "The displayed interval comes from the numbered conjecture on page ten and uses the universal cutoff specified earlier in the paper.",
+      "hypotheses": "The lower cutoff uses one minus the global constant. The upper cutoff subtracts the constant times the size to the alpha power and adds one.",
+      "nonvacuity": "Size and index one satisfy both comparisons. When the exponents strictly cross two, the interval contains many indices at large sizes.",
+      "quantifiers": "Every positive integer matrix size and every positive integer index satisfying the interval conditions is included.",
+      "scope_and_credit": "These are the cutoffs of Conjecture One point Two. Section Five point One discusses a wider interval containing ranges already covered by Theorem B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With either Hilbert exponent alpha equals two. The right cutoff guarantees the scale is at least the square root of the cutoff whenever alpha is at least two.",
+      "clause": "alpha",
+      "conclusion": "Alpha agrees with the source on the crossing range. Its value beyond that range is greater than two and the norm one identity gives the asserted upper bound.",
+      "definitions": "Alpha is the maximum of three minus two divided by the source exponent and one plus two divided by the target exponent.",
+      "dependencies": "Real power laws at positive sizes and the norm one embedding of Section Two point Four justify the extension of alpha.",
+      "hypotheses": "The paper gives the formula in the crossing range. Its numbered conjecture prints the wider range of finite ordered exponents strictly above one.",
+      "nonvacuity": "For strictly crossing exponents alpha is below two and the interval is nonempty at large sizes. Size one is available for every allowed pair.",
+      "quantifiers": "The same maximum formula defines alpha for every admitted pair of exponents.",
+      "scope_and_credit": "The formula is due to Prochno and Strzelecki. Its extension preserves the written exponent range and the open estimate in the crossing region.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The radicand is at least one throughout the admissible range. The extra one under the root comes directly from the numbered conjecture.",
+      "clause": "upper-bound",
+      "conclusion": "The right side is the comparison constant times the prescribed power and the square root of dimension minus index plus one. The direction is an upper bound.",
+      "definitions": "The left side is the approximation number of the identity embedding, and the size power on the right uses the exponent half alpha minus two.",
+      "dependencies": "Theorem B gives the lower comparison and the upper estimate with logarithmic loss. The exact radicand is drawn from the numbered statement.",
+      "hypotheses": "Both closed cutoffs and the dimension bound apply. The approximating error is measured in the norm at the larger exponent.",
+      "nonvacuity": "The size one case has scale one. For strict crossing exponents, the bound requires removing the logarithmic loss at intermediate indices.",
+      "quantifiers": "Once the cutoff and the comparison constant of an exponent pair are fixed, the upper inequality is required at every admissible size and index.",
+      "scope_and_credit": "The full estimate is the conjecture on page ten. The 1987 remark reported in the preprint concerns the earlier conjugate exponent setting.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6299a69d2fd929696c06bba570d65089b5ac2fe86ad185accfdbd6e88fe7af92",
+  "repository": "lean4human/L4H-20261213-202433-C46A-SchattenApproximationNumbersLogarithmFreeUpperBound",
+  "reviewer_operation": "site-review-RQOkb4nmYzqRnkxq3wvwn85qreC0LgySHgHAT5ADcGc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the entire numbered conjecture on page ten, including the real matrix model, approximation number, uniform constants, closed index interval, definition of alpha and both additions of one. Theorem B and the monotonicity of approximation numbers justify replacing the fixed cutoff by an existential absolute cutoff. The norm of the identity is one for ordered exponents and gives the estimate wherever the extended alpha is at least two. The 1987 remark and Section Five point One supply historical and mathematical context for the numbered statement.",
+  "source_digest": "9efcb4346468671e2a4ed7e2cf3302702308cfda6c04ac6027a237af4f845943",
+  "target_id": "proposition"
+}
